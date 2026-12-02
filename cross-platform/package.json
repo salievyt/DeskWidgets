@@ -1,0 +1,86 @@
+{
+  "name": "deskwidgets",
+  "productName": "DeskWidgets",
+  "version": "1.0.0",
+  "description": "Виджеты для рабочего стола на HTML — для Windows и Linux",
+  "main": "src/main/main.js",
+  "author": "sm1le",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win --x64",
+    "dist:linux": "electron-builder --linux --x64",
+    "dist": "electron-builder --win --linux --x64"
+  },
+  "build": {
+    "appId": "local.deskwidgets.app",
+    "productName": "DeskWidgets",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "node_modules/codemirror/lib/**/*",
+      "node_modules/codemirror/mode/{xml,javascript,css,htmlmixed}/**/*",
+      "node_modules/codemirror/addon/edit/**/*",
+      "node_modules/codemirror/theme/material-darker.css",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/koffi/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis"
+        },
+        {
+          "target": "portable"
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "DeskWidgets-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "DeskWidgets-Portable-${version}.exe"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb",
+        "tar.gz"
+      ],
+      "category": "Utility",
+      "icon": "build/icon.png",
+      "maintainer": "sm1le",
+      "synopsis": "Виджеты для рабочего стола на HTML",
+      "syncDesktopName": true
+    },
+    "deb": {
+      "depends": [
+        "wmctrl",
+        "x11-utils"
+      ]
+    },
+    "publish": null
+  },
+  "dependencies": {
+    "codemirror": "^5.65.21",
+    "koffi": "^2.16.4"
+  },
+  "devDependencies": {
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0"
+  },
+  "homepage": "https://github.com/salievyt/DeskWidgets",
+  "desktopName": "deskwidgets.desktop",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/salievyt/DeskWidgets.git"
+  }
+}
