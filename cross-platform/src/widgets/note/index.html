@@ -1,0 +1,16 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../base.css">
+<style>
+body{background:linear-gradient(160deg,#fff1a8,#ffd84d);color:#4a3a00;border-radius:18px}
+.n{display:flex;flex-direction:column;height:100%;padding:14px 16px}
+.h{font-weight:700;font-size:12px;display:flex;justify-content:space-between;opacity:.6;text-transform:uppercase;letter-spacing:.6px}
+.st{font-weight:500;text-transform:none;letter-spacing:0}
+textarea{flex:1;background:transparent;resize:none;padding:8px 0 0;font-size:16px;line-height:1.45;color:#3d3000;font-family:"Noteworthy","Marker Felt",-apple-system;border-radius:0}
+textarea::placeholder{color:rgba(61,48,0,.4)}
+</style>
+<div class="n"><div class="h"><span>Заметка</span><span id="st" class="st"></span></div><textarea id="t" placeholder="Напишите что-нибудь…"></textarea></div>
+<script>
+desk.storage.get('text','').then(v=>t.value=v);let to;
+t.oninput=()=>{st.textContent='…';clearTimeout(to);to=setTimeout(async()=>{await desk.storage.set('text',t.value);st.textContent='сохранено ✓'},400)}
+</script>

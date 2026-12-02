@@ -1,0 +1,10 @@
+{
+  "name": "Заметка",
+  "summary": "Стикер для быстрых записей — текст сохраняется автоматически",
+  "icon": "note.text",
+  "category": "Продуктивность",
+  "width": 260,
+  "height": 250,
+  "background": "none",
+  "cornerRadius": 18
+}
