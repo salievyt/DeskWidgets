@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../base.css">
+<style>
+.w{padding:14px 18px}
+.row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.09)}
+.row:last-child{border:0}
+.c{font-size:14px;font-weight:600}.c small{display:block;font-weight:400;opacity:.55;font-size:11px;margin-top:1px}
+.t{font-size:24px;font-weight:300;font-variant-numeric:tabular-nums}
+.e{margin-right:10px;font-size:16px}
+.l{display:flex;align-items:center}
+</style>
+<div class="w" id="list"></div>
+<script>
+const C=[['Москва','Europe/Moscow'],['Лондон','Europe/London'],['Нью-Йорк','America/New_York'],['Токио','Asia/Tokyo'],['Дубай','Asia/Dubai']];
+const at=tz=>new Date(new Date().toLocaleString('en-US',tz?{timeZone:tz}:{}));
+function render(){const here=at();list.innerHTML=C.map(([n,tz])=>{const d=at(tz),diff=Math.round((d-here)/36e5),h=d.getHours();
+ const rel=diff===0?'как у вас':(diff>0?'+':'−')+Math.abs(diff)+' ч';
+ return `<div class="row"><div class="l"><span class="e">${h>=7&&h<20?'☀️':'🌙'}</span><div class="c">${n}<small>${rel}</small></div></div><div class="t">${d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}</div></div>`}).join('')}
+render();setInterval(render,10000)
+</script>

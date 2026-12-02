@@ -1,0 +1,10 @@
+{
+  "name": "Мировое время",
+  "summary": "Время в крупных городах мира",
+  "icon": "globe",
+  "category": "Время",
+  "width": 300,
+  "height": 236,
+  "background": "glass",
+  "cornerRadius": 22
+}
