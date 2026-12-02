@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:transparent;overflow:hidden}canvas{position:fixed;inset:0}</style>
+<canvas id="c"></canvas>
+<script>
+const c = document.getElementById('c'), g = c.getContext('2d');
+function size() { const d = devicePixelRatio; c.width = innerWidth * d; c.height = innerHeight * d; c.style.width = innerWidth + 'px'; c.style.height = innerHeight + 'px'; g.setTransform(d, 0, 0, d, 0, 0); }
+size(); addEventListener('resize', size);
+overlay.on('guides', ({ lines, frame }) => {
+  g.clearRect(0, 0, innerWidth, innerHeight);
+  if (!frame) return;
+  g.setLineDash([4, 3]); g.strokeStyle = '#0a84ff'; g.lineWidth = 1;
+  g.strokeRect(frame.x - .5, frame.y - .5, frame.width + 1, frame.height + 1);
+  g.setLineDash([]); g.strokeStyle = g.fillStyle = '#ff2d78';
+  for (const l of lines) {
+    const a = l.vertical ? [l.pos, l.from] : [l.from, l.pos], b = l.vertical ? [l.pos, l.to] : [l.to, l.pos];
+    g.beginPath(); g.moveTo(a[0] + .5, a[1] + .5); g.lineTo(b[0] + .5, b[1] + .5); g.stroke();
+    for (const p of [a, b]) { g.beginPath(); g.arc(p[0], p[1], 2.5, 0, 7); g.fill(); }
+  }
+});
+</script>
