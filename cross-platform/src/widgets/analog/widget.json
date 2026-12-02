@@ -1,0 +1,10 @@
+{
+  "name": "Аналоговые часы",
+  "summary": "Классический циферблат с плавной секундной стрелкой",
+  "icon": "clock.circle.fill",
+  "category": "Время",
+  "width": 210,
+  "height": 210,
+  "background": "glass",
+  "cornerRadius": 105
+}
