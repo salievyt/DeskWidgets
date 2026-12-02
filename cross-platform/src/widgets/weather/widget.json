@@ -1,0 +1,10 @@
+{
+  "name": "Погода",
+  "summary": "Текущая погода и прогноз на 3 дня. Нажмите на город, чтобы сменить",
+  "icon": "cloud.sun.fill",
+  "category": "Информация",
+  "width": 300,
+  "height": 236,
+  "background": "glass",
+  "cornerRadius": 22
+}
