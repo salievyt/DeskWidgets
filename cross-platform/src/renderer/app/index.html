@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>DeskWidgets</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: https: 'unsafe-inline' 'unsafe-eval'; connect-src *; img-src * data: file:; font-src * data: file:">
+  <link rel="stylesheet" href="../../../node_modules/codemirror/lib/codemirror.css">
+  <link rel="stylesheet" href="../../../node_modules/codemirror/theme/material-darker.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="titlebar"></div>
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="../../assets/icon.png" alt="">
+      <div><b>DeskWidgets</b><small>виджеты на HTML</small></div>
+    </div>
+    <nav id="nav"></nav>
+    <div class="side-footer">
+      <label class="switch-row"><span>Перемещение</span><input type="checkbox" id="sw-layout"><i></i></label>
+      <label class="switch-row"><span>Привязка</span><input type="checkbox" id="sw-snap"><i></i></label>
+      <label class="switch-row"><span>Скрыть виджеты</span><input type="checkbox" id="sw-hidden"><i></i></label>
+    </div>
+  </aside>
+  <main id="page"></main>
+  <div id="toast"></div>
+
+  <script src="../../../node_modules/codemirror/lib/codemirror.js"></script>
+  <script src="../../../node_modules/codemirror/mode/xml/xml.js"></script>
+  <script src="../../../node_modules/codemirror/mode/javascript/javascript.js"></script>
+  <script src="../../../node_modules/codemirror/mode/css/css.js"></script>
+  <script src="../../../node_modules/codemirror/mode/htmlmixed/htmlmixed.js"></script>
+  <script src="../../../node_modules/codemirror/addon/edit/closetag.js"></script>
+  <script src="../../../node_modules/codemirror/addon/edit/closebrackets.js"></script>
+  <script src="templates.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
