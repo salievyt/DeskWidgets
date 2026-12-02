@@ -1,0 +1,10 @@
+{
+  "name": "Календарь",
+  "summary": "Месяц с подсветкой сегодняшнего дня и навигацией",
+  "icon": "calendar",
+  "category": "Время",
+  "width": 300,
+  "height": 300,
+  "background": "glass",
+  "cornerRadius": 22
+}

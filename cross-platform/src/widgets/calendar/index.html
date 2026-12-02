@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../base.css">
+<style>
+.wrap{padding:16px 18px}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.m{font-size:20px;font-weight:700;color:#ff6961}
+.m::first-letter{text-transform:uppercase}
+.y{font-size:20px;font-weight:300;opacity:.7;margin-left:4px}
+.nav button{padding:2px 9px;margin-left:3px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:2px}
+#wd div{font-size:10px;font-weight:700;opacity:.45;padding:4px 0}
+#days div{font-size:13px;height:32px;line-height:32px;border-radius:50%;font-variant-numeric:tabular-nums;margin:0 auto;width:32px}
+#days .o{opacity:.22}#days .we{opacity:.6}
+#days .t{background:#ff453a;font-weight:700;opacity:1}
+</style>
+<div class="wrap">
+ <div class="head"><div><span id="month" class="m"></span><span id="year" class="y"></span></div>
+ <div class="nav"><button id="prev">‹</button><button id="today">●</button><button id="next">›</button></div></div>
+ <div class="grid" id="wd"></div><div class="grid" id="days"></div>
+</div>
+<script>
+let view=new Date();view.setDate(1);
+wd.innerHTML=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(w=>`<div>${w}</div>`).join('');
+function render(){const y=view.getFullYear(),m=view.getMonth();
+ month.textContent=view.toLocaleDateString('ru-RU',{month:'long'});year.textContent=y;
+ const first=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate(),pd=new Date(y,m,0).getDate(),now=new Date();let h='';
+ for(let i=0;i<42;i++){let d,c='';const k=i-first+1;
+  if(k<1){d=pd+k;c='o'}else if(k>dim){d=k-dim;c='o'}else{d=k;
+   if(y===now.getFullYear()&&m===now.getMonth()&&d===now.getDate())c='t';else if(i%7>4)c='we'}
+  h+=`<div class="${c}">${d}</div>`}
+ days.innerHTML=h}
+prev.onclick=()=>{view.setMonth(view.getMonth()-1);render()};
+next.onclick=()=>{view.setMonth(view.getMonth()+1);render()};
+today.onclick=()=>{view=new Date();view.setDate(1);render()};
+render();setInterval(render,60000)
+</script>
