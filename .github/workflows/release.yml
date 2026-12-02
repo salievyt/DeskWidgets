@@ -1,0 +1,81 @@
+name: Release
+
+# Push a tag like v1.0.0 (or run manually) to build installers for
+# Windows, Linux and macOS and attach them to a GitHub Release.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to release (e.g. v1.0.0)'
+        required: true
+
+permissions:
+  contents: write
+
+env:
+  TAG: ${{ github.event.inputs.tag || github.ref_name }}
+
+jobs:
+  create-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.TAG }}
+          name: DeskWidgets ${{ env.TAG }}
+          body: |
+            ## Установка
+            - **Windows** — `DeskWidgets-Setup-*.exe` (установщик) или `DeskWidgets-Portable-*.exe` (без установки).
+              Установщик не подписан: в окне SmartScreen нажмите «Подробнее» → «Выполнить в любом случае».
+            - **Linux** — `.AppImage` (сделайте исполняемым и запустите), `.deb` (`sudo apt install ./deskwidgets_*.deb`) или `.tar.gz`.
+            - **macOS** — `DeskWidgets-macOS.zip`: распакуйте, перенесите в «Программы», первый запуск — правый клик → «Открыть».
+
+            Подробнее — в [README](https://github.com/${{ github.repository }}#readme).
+
+  windows:
+    needs: create-release
+    runs-on: windows-latest
+    defaults: { run: { working-directory: cross-platform } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: cross-platform/package-lock.json }
+      - run: npm ci
+      - run: npx electron-builder --win --x64 --publish never
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.TAG }}
+          files: |
+            cross-platform/dist/*.exe
+
+  linux:
+    needs: create-release
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: cross-platform } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: cross-platform/package-lock.json }
+      - run: npm ci
+      - run: npx electron-builder --linux --x64 --publish never
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.TAG }}
+          files: |
+            cross-platform/dist/*.AppImage
+            cross-platform/dist/*.deb
+            cross-platform/dist/*.tar.gz
+
+  macos:
+    needs: create-release
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./build.sh
+      - run: ditto -c -k --keepParent build/DeskWidgets.app DeskWidgets-macOS.zip
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.TAG }}
+          files: DeskWidgets-macOS.zip
