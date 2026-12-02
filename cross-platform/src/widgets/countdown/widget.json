@@ -1,0 +1,10 @@
+{
+  "name": "Обратный отсчёт",
+  "summary": "Сколько осталось до важного события. Нажмите, чтобы настроить",
+  "icon": "hourglass",
+  "category": "Продуктивность",
+  "width": 330,
+  "height": 160,
+  "background": "glass",
+  "cornerRadius": 22
+}
