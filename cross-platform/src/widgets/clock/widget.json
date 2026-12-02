@@ -1,0 +1,10 @@
+{
+  "name": "Часы",
+  "summary": "Крупное время с секундами и датой",
+  "icon": "clock.fill",
+  "category": "Время",
+  "width": 320,
+  "height": 150,
+  "background": "glass",
+  "cornerRadius": 22
+}

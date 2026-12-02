@@ -1,0 +1,19 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../base.css">
+<style>
+body{display:flex;flex-direction:column;justify-content:center;padding:0 26px}
+.t{font-size:66px;font-weight:200;letter-spacing:-2px;font-variant-numeric:tabular-nums;line-height:1}
+.s{font-size:28px;opacity:.45;font-weight:300;letter-spacing:0}
+.d{margin-top:10px;font-size:14px;opacity:.75;letter-spacing:.2px}
+.d::first-letter{text-transform:uppercase}
+</style>
+<div class="t"><span id="hm"></span><span class="s" id="sec"></span></div>
+<div class="d" id="d"></div>
+<script>
+function tick(){const n=new Date();
+hm.textContent=n.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+sec.textContent=':'+String(n.getSeconds()).padStart(2,'0');
+d.textContent=n.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})}
+tick();setInterval(tick,1000)
+</script>
