@@ -1,0 +1,10 @@
+{
+  "name": "Помодоро",
+  "summary": "Таймер фокуса 25/5 минут со звуковым сигналом",
+  "icon": "timer",
+  "category": "Продуктивность",
+  "width": 250,
+  "height": 270,
+  "background": "glass",
+  "cornerRadius": 22
+}

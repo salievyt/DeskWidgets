@@ -1,0 +1,42 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../base.css">
+<style>
+.p{display:flex;flex-direction:column;align-items:center;padding:14px 16px;height:100%}
+.mode{display:flex;gap:4px;background:rgba(255,255,255,.08);padding:3px;border-radius:10px}
+.mode button{padding:4px 12px;font-size:12px;background:transparent;border-radius:8px}
+.mode button.on{background:rgba(255,255,255,.2)}
+.ring{position:relative;width:140px;height:140px;margin:12px 0 10px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+circle{fill:none;stroke-width:8}.bg{stroke:rgba(255,255,255,.1)}
+.fg{stroke-linecap:round;transition:stroke .3s}
+.time{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-weight:300;font-variant-numeric:tabular-nums}
+.ctl{display:flex;gap:6px}
+#go{min-width:96px;background:#ff453a;font-weight:600}
+#go:hover{filter:brightness(1.1)}
+.sess{font-size:11px;margin-top:8px}
+</style>
+<div class="p">
+ <div class="mode"><button data-m="work" class="on">Фокус</button><button data-m="break">Перерыв</button></div>
+ <div class="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle id="arc" class="fg" cx="60" cy="60" r="52"/></svg><div class="time" id="time">25:00</div></div>
+ <div class="ctl"><button id="go">Старт</button><button id="rs">↺</button></div>
+ <div class="sess muted" id="sess"></div>
+</div>
+<script>
+const D={work:25*60,break:5*60},C=2*Math.PI*52;let mode='work',left=D.work,run=false,end=0,done=0;
+arc.style.strokeDasharray=C;
+const today=()=>new Date().toDateString();
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+function draw(){time.textContent=fmt(Math.ceil(left));arc.style.strokeDashoffset=C*(1-left/D[mode]);
+ const col=mode==='work'?'#ff453a':'#30d158';arc.style.stroke=col;go.style.background=col;go.textContent=run?'Пауза':'Старт';
+ sess.textContent='Сессий сегодня: '+done}
+function beep(){const a=new AudioContext();[0,.3,.6].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);
+ g.gain.setValueAtTime(.25,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.25);o.start(a.currentTime+t);o.stop(a.currentTime+t+.27)})}
+function setMode(m){mode=m;left=D[m];run=false;document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m));draw()}
+setInterval(()=>{if(!run)return;left=Math.max(0,(end-Date.now())/1000);
+ if(left<=0){beep();if(mode==='work'){done++;desk.storage.set('sessions',{day:today(),n:done})}setMode(mode==='work'?'break':'work');return}draw()},250);
+go.onclick=()=>{run=!run;if(run)end=Date.now()+left*1000;draw()};
+rs.onclick=()=>setMode(mode);
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+desk.storage.get('sessions',null).then(s=>{if(s&&s.day===today())done=s.n;draw()});draw()
+</script>
