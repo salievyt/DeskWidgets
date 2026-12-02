@@ -1,0 +1,212 @@
+{
+  "name": "Минимал",
+  "summary": "Крупный день недели, дата и время прямо на обоях. Шрифт, цвет и разрядка настраиваются",
+  "icon": "textformat",
+  "category": "Время",
+  "width": 900,
+  "height": 240,
+  "background": "none",
+  "cornerRadius": 0,
+  "settings": [
+    {
+      "key": "font",
+      "type": "select",
+      "label": "Шрифт",
+      "default": "Michroma",
+      "options": [
+        [
+          "Michroma",
+          "Michroma"
+        ],
+        [
+          "Syncopate",
+          "Syncopate"
+        ],
+        [
+          "Orbitron",
+          "Orbitron"
+        ],
+        [
+          "Montserrat",
+          "Montserrat"
+        ],
+        [
+          "Raleway",
+          "Raleway"
+        ],
+        [
+          "Poiret One",
+          "Poiret One"
+        ],
+        [
+          "Comfortaa",
+          "Comfortaa"
+        ],
+        [
+          "Cinzel",
+          "Cinzel"
+        ],
+        [
+          "Futura",
+          "Futura (системный)"
+        ],
+        [
+          "Avenir Next",
+          "Avenir Next (системный)"
+        ],
+        [
+          "Helvetica Neue",
+          "Helvetica Neue (системный)"
+        ],
+        [
+          "Didot",
+          "Didot (системный)"
+        ],
+        [
+          "Courier New",
+          "Courier New"
+        ]
+      ]
+    },
+    {
+      "key": "weight",
+      "type": "range",
+      "label": "Толщина",
+      "default": 400,
+      "min": 100,
+      "max": 900,
+      "step": 100
+    },
+    {
+      "key": "size",
+      "type": "range",
+      "label": "Размер дня недели",
+      "default": 64,
+      "min": 20,
+      "max": 160,
+      "step": 1
+    },
+    {
+      "key": "smallSize",
+      "type": "range",
+      "label": "Размер даты и времени",
+      "default": 14,
+      "min": 8,
+      "max": 48,
+      "step": 1
+    },
+    {
+      "key": "spacing",
+      "type": "range",
+      "label": "Разрядка букв",
+      "default": 0.5,
+      "min": 0,
+      "max": 1.5,
+      "step": 0.05
+    },
+    {
+      "key": "color",
+      "type": "color",
+      "label": "Цвет",
+      "default": "#ffffff"
+    },
+    {
+      "key": "opacity",
+      "type": "range",
+      "label": "Непрозрачность",
+      "default": 0.95,
+      "min": 0.2,
+      "max": 1,
+      "step": 0.05
+    },
+    {
+      "key": "glow",
+      "type": "range",
+      "label": "Свечение",
+      "default": 10,
+      "min": 0,
+      "max": 40,
+      "step": 1
+    },
+    {
+      "key": "shadow",
+      "type": "toggle",
+      "label": "Тень для читаемости",
+      "default": true
+    },
+    {
+      "key": "align",
+      "type": "select",
+      "label": "Выравнивание",
+      "default": "center",
+      "options": [
+        [
+          "left",
+          "По левому краю"
+        ],
+        [
+          "center",
+          "По центру"
+        ],
+        [
+          "right",
+          "По правому краю"
+        ]
+      ]
+    },
+    {
+      "key": "lang",
+      "type": "select",
+      "label": "Язык",
+      "default": "en",
+      "options": [
+        [
+          "en",
+          "English"
+        ],
+        [
+          "ru",
+          "Русский"
+        ]
+      ]
+    },
+    {
+      "key": "showDate",
+      "type": "toggle",
+      "label": "Показывать дату",
+      "default": true
+    },
+    {
+      "key": "showTime",
+      "type": "toggle",
+      "label": "Показывать время",
+      "default": true
+    },
+    {
+      "key": "h24",
+      "type": "toggle",
+      "label": "24-часовой формат",
+      "default": true
+    },
+    {
+      "key": "timeStyle",
+      "type": "select",
+      "label": "Оформление времени",
+      "default": "dashes",
+      "options": [
+        [
+          "dashes",
+          "- 20:44 -"
+        ],
+        [
+          "dots",
+          "· 20:44 ·"
+        ],
+        [
+          "plain",
+          "20:44"
+        ]
+      ]
+    }
+  ]
+}

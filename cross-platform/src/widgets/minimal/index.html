@@ -1,0 +1,59 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../base.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Michroma&family=Syncopate:wght@400;700&family=Montserrat:wght@100;200;300;400;600&family=Poiret+One&family=Orbitron:wght@400;600&family=Raleway:wght@100;200;300;400&family=Comfortaa:wght@300;400&family=Cinzel:wght@400;600&display=swap');
+body{height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 24px}
+#day{line-height:1.05;white-space:nowrap}
+#date,#time{white-space:nowrap}
+#date{margin-top:.9em}
+#time{margin-top:.55em}
+</style>
+<div id="day"></div>
+<div id="date"></div>
+<div id="time"></div>
+<script>
+const D = { lang: 'en', font: 'Michroma', weight: 400, size: 64, spacing: 0.5, color: '#ffffff', opacity: 0.95,
+            glow: 10, shadow: true, align: 'center', showDate: true, showTime: true, h24: true, timeStyle: 'dashes',
+            smallSize: 14 };
+let s = { ...D, ...(desk.settings || {}) };
+
+function apply() {
+  const b = document.body.style;
+  b.alignItems = s.align === 'left' ? 'flex-start' : s.align === 'right' ? 'flex-end' : 'center';
+  b.textAlign = s.align;
+  b.color = s.color;
+  b.opacity = s.opacity;
+  b.fontFamily = `"${s.font}", "Avenir Next", "Futura", sans-serif`;
+  const glow = s.glow > 0 ? `0 0 ${s.glow}px ${s.color}88` : '';
+  const shadow = s.shadow ? '0 2px 14px rgba(0,0,0,.45)' : '';
+  b.textShadow = [glow, shadow].filter(Boolean).join(', ') || 'none';
+  Object.assign(day.style, { fontSize: s.size + 'px', fontWeight: s.weight, letterSpacing: s.spacing + 'em',
+    paddingLeft: s.align === 'center' ? s.spacing + 'em' : '0', marginRight: s.align === 'right' ? -s.spacing + 'em' : '0' });
+  for (const el of [date, time]) Object.assign(el.style, { fontSize: s.smallSize + 'px', letterSpacing: '.18em', fontWeight: Math.min(600, s.weight + 100) });
+  date.style.display = s.showDate ? '' : 'none';
+  time.style.display = s.showTime ? '' : 'none';
+}
+
+// Shrink the weekday if it doesn't fit the widget width.
+function fit() {
+  day.style.fontSize = s.size + 'px';
+  const avail = innerWidth - 48;
+  if (day.scrollWidth > avail) day.style.fontSize = Math.max(12, s.size * avail / day.scrollWidth) + 'px';
+}
+
+function render() {
+  const n = new Date();
+  const loc = s.lang === 'ru' ? 'ru-RU' : 'en-GB';
+  day.textContent = n.toLocaleDateString(loc, { weekday: 'long' }).toUpperCase();
+  const month = n.toLocaleDateString(loc, { day: 'numeric', month: 'long' }).replace(/\d+\s*/, '').toUpperCase();
+  date.textContent = `${n.getDate()} ${month}, ${n.getFullYear()}.`;
+  let t = n.toLocaleTimeString(s.h24 ? 'ru-RU' : 'en-US', { hour: '2-digit', minute: '2-digit', hour12: !s.h24 });
+  time.textContent = s.timeStyle === 'dashes' ? `- ${t} -` : s.timeStyle === 'dots' ? `· ${t} ·` : t;
+  fit();
+}
+document.fonts && document.fonts.addEventListener('loadingdone', fit);
+
+desk.onSettings((v) => { s = { ...D, ...v }; apply(); render(); });
+apply(); render(); setInterval(render, 1000);
+</script>
