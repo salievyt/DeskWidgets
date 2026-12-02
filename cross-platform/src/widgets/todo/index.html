@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../base.css">
+<style>
+.w{display:flex;flex-direction:column;height:100%;padding:16px 16px 14px}
+.h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.h b{font-size:20px;color:#0a84ff}
+.list{flex:1;overflow-y:auto;margin:0 -4px}
+.list::-webkit-scrollbar{display:none}
+.it{display:flex;align-items:center;gap:10px;padding:7px 4px;border-radius:8px;font-size:14px}
+.it:hover{background:rgba(255,255,255,.06)}
+.cb{width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);flex:none;cursor:pointer;display:grid;place-items:center;font-size:11px}
+.done .cb{background:#0a84ff;border-color:#0a84ff}
+.done .tx{opacity:.4;text-decoration:line-through}
+.tx{flex:1;word-break:break-word}
+.x{opacity:0;cursor:pointer;font-size:13px;padding:0 4px}
+.it:hover .x{opacity:.5}
+.empty{opacity:.4;font-size:13px;text-align:center;margin-top:30px}
+input{width:100%;margin-top:8px}
+</style>
+<div class="w">
+ <div class="h"><b>Задачи</b><span class="muted" id="cnt"></span></div>
+ <div class="list" id="list"></div>
+ <input id="inp" placeholder="+ Новая задача и Enter">
+</div>
+<script>
+let items=[];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function save(){desk.storage.set('items',items)}
+function render(){const left=items.filter(i=>!i.done).length;cnt.textContent=items.length?`${left} из ${items.length}`:'';
+ list.innerHTML=items.length?items.map((it,k)=>`<div class="it ${it.done?'done':''}"><div class="cb" data-k="${k}">${it.done?'✓':''}</div><div class="tx">${esc(it.t)}</div><div class="x" data-x="${k}">✕</div></div>`).join(''):'<div class="empty">Пока пусто — добавьте первую задачу</div>'}
+list.onclick=e=>{const k=e.target.dataset.k,x=e.target.dataset.x;
+ if(k!==undefined){items[k].done=!items[k].done;save();render()}
+ if(x!==undefined){items.splice(x,1);save();render()}};
+inp.onkeydown=e=>{if(e.key==='Enter'&&inp.value.trim()){items.push({t:inp.value.trim(),done:false});inp.value='';save();render()}};
+desk.storage.get('items',[]).then(v=>{items=v;render()})
+</script>

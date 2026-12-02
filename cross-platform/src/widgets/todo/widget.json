@@ -1,0 +1,10 @@
+{
+  "name": "Список дел",
+  "summary": "Задачи с отметками выполнения — сохраняются между запусками",
+  "icon": "checklist",
+  "category": "Продуктивность",
+  "width": 290,
+  "height": 320,
+  "background": "glass",
+  "cornerRadius": 22
+}
