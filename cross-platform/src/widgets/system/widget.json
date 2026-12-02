@@ -1,0 +1,10 @@
+{
+  "name": "Монитор системы",
+  "summary": "Процессор, память, диск и батарея в реальном времени",
+  "icon": "cpu",
+  "category": "Система",
+  "width": 340,
+  "height": 156,
+  "background": "glass",
+  "cornerRadius": 22
+}
