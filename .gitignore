@@ -1,0 +1,11 @@
+# Swift / macOS
+.build/
+/build/
+*.xcodeproj/xcuserdata/
+.swiftpm/
+.DS_Store
+
+# Electron (Windows / Linux)
+cross-platform/node_modules/
+cross-platform/dist/
+*.log
