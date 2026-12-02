@@ -1,0 +1,10 @@
+{
+  "name": "Прогресс времени",
+  "summary": "Сколько прошло от дня, недели, месяца и года",
+  "icon": "chart.bar.fill",
+  "category": "Время",
+  "width": 300,
+  "height": 196,
+  "background": "glass",
+  "cornerRadius": 22
+}
