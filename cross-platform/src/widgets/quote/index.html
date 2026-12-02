@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../base.css">
+<style>
+.q{padding:20px 24px;height:100%;display:flex;flex-direction:column;justify-content:center;cursor:pointer;transition:opacity .3s}
+.mark{font-family:"New York",Georgia,serif;font-size:46px;line-height:.6;opacity:.35;height:20px}
+.t{font-family:"New York",Georgia,serif;font-size:18px;line-height:1.35;font-style:italic}
+.a{margin-top:10px;font-size:12px;opacity:.6;font-weight:600;letter-spacing:.3px}
+</style>
+<div class="q" id="q"><div class="mark">“</div><div class="t" id="t"></div><div class="a" id="a"></div></div>
+<script>
+const Q=[['Краткость — сестра таланта.','Антон Чехов'],['Рукописи не горят.','Михаил Булгаков'],['Красота спасёт мир.','Фёдор Достоевский'],
+['Простота — высшая степень изощрённости.','Леонардо да Винчи'],['Воображение важнее знания.','Альберт Эйнштейн'],
+['Жизнь — это то, что с тобой происходит, пока ты строишь другие планы.','Джон Леннон'],
+['Единственный способ делать великие дела — любить то, что вы делаете.','Стив Джобс'],['Оставайтесь голодными. Оставайтесь безрассудными.','Стив Джобс'],
+['Лучший способ предсказать будущее — создать его.','Питер Друкер'],['Мы — то, что мы постоянно делаем.','Уилл Дюрант'],
+['Не ошибается тот, кто ничего не делает.','Пословица'],['Дорогу осилит идущий.','Пословица'],
+['Делай что должно, и будь что будет.','Марк Аврелий'],['Познай самого себя.','Надпись в храме Аполлона в Дельфах']];
+let i=Math.floor(Date.now()/864e5)%Q.length;
+function show(){q.style.opacity=0;setTimeout(()=>{t.textContent=Q[i][0];a.textContent='— '+Q[i][1];q.style.opacity=1},200)}
+q.onclick=()=>{i=(i+1)%Q.length;show()};show()
+</script>

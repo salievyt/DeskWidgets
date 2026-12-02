@@ -1,0 +1,10 @@
+{
+  "name": "Цитата дня",
+  "summary": "Новая цитата каждый день. Нажмите, чтобы показать следующую",
+  "icon": "quote.opening",
+  "category": "Информация",
+  "width": 340,
+  "height": 170,
+  "background": "glass",
+  "cornerRadius": 22
+}
